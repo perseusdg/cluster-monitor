@@ -46,6 +46,8 @@ Jobs get `CM_ROOT` (the site's folder), `CM_CODE`, `CM_RUN`, `CM_SITE` and `CM_P
 - Ask for the time the job really needs. Short jobs fit into gaps and reach the short interactive queues.
 - Unallocated GPUs are not necessarily available: they may be held for a bigger job. Trust `plan` over `status`.
 - `plan` uses Slurm's own start estimate. It assumes running jobs use their whole time limit, so waits are often shorter.
+- `submit` refuses if the best wait is over 24 hours. Change it with `--max-wait HOURS` before the script name.
+- "job submit limit" usually means the queue allows one job at a time. Wait for the running one, then submit again.
 - "session expired" means the user must log in again. Never try to log in for them.
 - Balances may be shared with a group. Tell the user before submitting work that costs a noticeable share.
 - Do not raise or remove a `reserve` to get a job through. Ask the user.

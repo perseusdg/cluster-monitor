@@ -262,6 +262,9 @@ def cmd_submit(a):
     if not good:
         sys.exit("No pool can take this job right now.")
     best = good[0]
+    if best["wait"] > a.max_wait:
+        sys.exit(f"Not submitted: the best wait is {best['wait']:.0f} h, over the {a.max_wait:g} h limit. "
+                 "Try later, ask for less time, or pass --max-wait.")
     site, pool = SITES[best["site"]], SITES[best["site"]]["pool"][best["pool"]]
     root = site["root"]
     name = script.stem
@@ -348,7 +351,7 @@ def main():
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("jobs").set_defaults(fn=cmd_jobs)
     p = sub.add_parser("plan"); p.add_argument("script"); p.set_defaults(fn=cmd_plan)
-    p = sub.add_parser("submit"); p.add_argument("script"); p.add_argument("args", nargs="*"); p.set_defaults(fn=cmd_submit)
+    p = sub.add_parser("submit"); p.add_argument("script"); p.add_argument("args", nargs="*"); p.add_argument("--max-wait", type=float, default=24, help="hours; refuse longer waits (default 24)"); p.set_defaults(fn=cmd_submit)
     p = sub.add_parser("watch"); p.add_argument("ids", nargs="*"); p.add_argument("--every", type=int, default=60); p.set_defaults(fn=cmd_watch)
     p = sub.add_parser("logs"); p.add_argument("id"); p.add_argument("-n", type=int, default=80); p.set_defaults(fn=cmd_logs)
     for name, fn in (("fetch", cmd_fetch), ("cancel", cmd_cancel)):

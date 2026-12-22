@@ -127,7 +127,10 @@ class Submit(Base):
         script = self.job("#NEEDS gpus=1 hours=2")
         with mock.patch.object(c, "ssh", fake_ssh), mock.patch.object(c.subprocess, "run", rsync), \
                 contextlib.redirect_stdout(out):
-            c.cmd_submit(types.SimpleNamespace(script=str(script), args=["--seed", "1 2"]))
+            with self.assertRaisesRegex(SystemExit, "Not submitted"):
+                c.cmd_submit(types.SimpleNamespace(script=str(script), args=[], max_wait=0.5))
+            self.assertFalse([s for s in sent if s.startswith("sbatch --parsable")])
+            c.cmd_submit(types.SimpleNamespace(script=str(script), args=["--seed", "1 2"], max_wait=24))
             c.cmd_watch(types.SimpleNamespace(ids=["4242"], every=0))
         cmd = next(s for s in sent if s.startswith("sbatch --parsable"))
         self.assertIn("--account=my-gpu-account", cmd)
