@@ -1,0 +1,41 @@
+# Copy to .clusters/sites.toml in your project. Field guide: references/config.md
+cost_weight = 0.3
+exclude = ["data", "*.ckpt"]
+
+[site.alpha]
+host = "user@login.alpha.example.edu"
+root = "/scratch/user/myproject"
+arch = "x86_64"
+prefer_hours = 2
+balance_cmd = "accounts"
+
+[site.alpha.pool.a100]
+partition = "gpu"
+account = "my-gpu-account"
+gpu = "a100"
+gres = "--gpus-per-node={n}"
+sm = 80
+vram = 40
+per_node = 4
+max_hours = 48
+rate = 1.0
+reserve = 20
+
+[site.alpha.pool.a100-short]
+partition = "gpu-interactive"
+account = "my-gpu-account"
+gpu = "a100"
+gres = "--gpus-per-node={n}"
+sm = 80
+vram = 40
+per_node = 1
+max_hours = 1
+rate = 2.0
+reserve = 20
+
+[site.alpha.pool.cpu]
+partition = "cpu"
+account = "my-cpu-account"
+gpu = "none"
+max_hours = 48
+rate = 1.0

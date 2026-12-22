@@ -1,0 +1,6 @@
+{
+  "name": "cluster-monitor",
+  "description": "Check GPU availability across Slurm clusters and send each job to the one likely to start it soonest",
+  "version": "0.1.0",
+  "license": "MIT"
+}

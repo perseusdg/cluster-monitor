@@ -1,0 +1,11 @@
+{
+  "name": "cluster-monitor",
+  "owner": { "name": "perseusdg" },
+  "plugins": [
+    {
+      "name": "cluster-monitor",
+      "source": "./",
+      "description": "Check GPU availability across Slurm clusters and send each job to the one likely to start it soonest"
+    }
+  ]
+}
